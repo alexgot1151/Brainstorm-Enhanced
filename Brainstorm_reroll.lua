@@ -6,48 +6,48 @@ Brainstorm.AUTOREROLL = {}
 G.FUNCS.change_search_tag = function(x)
 	Brainstorm.SETTINGS.autoreroll.searchTagID = x.to_key
 	Brainstorm.SETTINGS.autoreroll.searchTag = Brainstorm.SearchTagList[x.to_val]
-	nativefs.write(lovely.mod_dir .. "/Brainstorm/settings.lua", STR_PACK(Brainstorm.SETTINGS))
+	nativefs.write(Brainstorm.file_path("settings.lua"), STR_PACK(Brainstorm.SETTINGS))
 end
 
 G.FUNCS.change_search_voucher = function(x)
 	Brainstorm.SETTINGS.autoreroll.searchVoucherID = x.to_key
 	Brainstorm.SETTINGS.autoreroll.searchVoucher = Brainstorm.SearchVoucherList[x.to_val]
-	nativefs.write(lovely.mod_dir .. "/Brainstorm/settings.lua", STR_PACK(Brainstorm.SETTINGS))
+	nativefs.write(Brainstorm.file_path("settings.lua"), STR_PACK(Brainstorm.SETTINGS))
 end
 
 G.FUNCS.change_search_pack = function(x)
 	Brainstorm.SETTINGS.autoreroll.searchPackID = x.to_key
 	Brainstorm.SETTINGS.autoreroll.searchPack = Brainstorm.SearchPackList[x.to_val]
-	nativefs.write(lovely.mod_dir .. "/Brainstorm/settings.lua", STR_PACK(Brainstorm.SETTINGS))
+	nativefs.write(Brainstorm.file_path("settings.lua"), STR_PACK(Brainstorm.SETTINGS))
 end
 
 G.FUNCS.change_search_pack_slot = function(x)
 	Brainstorm.SETTINGS.autoreroll.searchPackShopSlotID = x.to_key
 	Brainstorm.SETTINGS.autoreroll.searchPackShopSlot = Brainstorm.SearchPackSlotList[x.to_val]
-	nativefs.write(lovely.mod_dir .. "/Brainstorm/settings.lua", STR_PACK(Brainstorm.SETTINGS))
+	nativefs.write(Brainstorm.file_path("settings.lua"), STR_PACK(Brainstorm.SETTINGS))
 end
 
 G.FUNCS.change_search_soul_count = function(x)
 	Brainstorm.SETTINGS.autoreroll.searchForSoul = x.to_val
-	nativefs.write(lovely.mod_dir .. "/Brainstorm/settings.lua", STR_PACK(Brainstorm.SETTINGS))
+	nativefs.write(Brainstorm.file_path("settings.lua"), STR_PACK(Brainstorm.SETTINGS))
 end
 
 G.FUNCS.change_search_soul_card_mode = function(x)
 	Brainstorm.SETTINGS.autoreroll.searchSoulCardModeID = x.to_key
 	Brainstorm.SETTINGS.autoreroll.searchSoulCardMode = Brainstorm.SearchSoulCardModeList[x.to_val]
-	nativefs.write(lovely.mod_dir .. "/Brainstorm/settings.lua", STR_PACK(Brainstorm.SETTINGS))
+	nativefs.write(Brainstorm.file_path("settings.lua"), STR_PACK(Brainstorm.SETTINGS))
 end
 
 G.FUNCS.change_search_soul_result = function(x)
 	Brainstorm.SETTINGS.autoreroll.searchSoulResultID = x.to_key
 	Brainstorm.SETTINGS.autoreroll.searchSoulResult = Brainstorm.SearchSoulResultList[x.to_val]
-	nativefs.write(lovely.mod_dir .. "/Brainstorm/settings.lua", STR_PACK(Brainstorm.SETTINGS))
+	nativefs.write(Brainstorm.file_path("settings.lua"), STR_PACK(Brainstorm.SETTINGS))
 end
 
 G.FUNCS.change_seeds_per_frame = function(x)
 	Brainstorm.SETTINGS.autoreroll.seedsPerFrameID = x.to_key
 	Brainstorm.SETTINGS.autoreroll.seedsPerFrame = Brainstorm.seedsPerFrame[x.to_val]
-	nativefs.write(lovely.mod_dir .. "/Brainstorm/settings.lua", STR_PACK(Brainstorm.SETTINGS))
+	nativefs.write(Brainstorm.file_path("settings.lua"), STR_PACK(Brainstorm.SETTINGS))
 end
 
 Brainstorm.AUTOREROLL.autoRerollActive = false

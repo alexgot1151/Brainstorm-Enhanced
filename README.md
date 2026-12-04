@@ -12,9 +12,8 @@ Brainstorm-Enhanced is a fork of Brainstorm focused on quality-of-life improveme
 
 ## Installation
 1. Install Lovely and follow its manual installation instructions.
-2. Place this mod in your Balatro mods directory.
-3. Ensure the mod folder name is `Brainstorm`.
-4. Reload the game.
+2. Place this mod in your Balatro mods directory. The folder can be named anything (e.g. `Brainstorm-Enhanced-1.0.0`); the mod locates itself at startup.
+3. Reload the game.
 
 Windows mods path:
 - `%appdata%/balatro/mods`

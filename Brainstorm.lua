@@ -24,11 +24,42 @@ local function init_logger_handles()
 	return Brainstorm.LOGGER.nativefs ~= nil and Brainstorm.LOGGER.lovely ~= nil
 end
 
-function Brainstorm.get_debug_log_path()
+-- Lovely offers no API for a mod's own folder, and that folder isn't always
+-- named "Brainstorm" (e.g. "Brainstorm-Enhanced-1.0.0" when installed from a
+-- release), so look for the Mods subfolder holding this mod's files.
+function Brainstorm.get_mod_dir()
 	if not init_logger_handles() then
 		return nil
 	end
-	return Brainstorm.LOGGER.lovely.mod_dir .. "/Brainstorm/brainstorm_debug.log"
+	if not Brainstorm.MOD_DIR then
+		local lovely, nativefs = Brainstorm.LOGGER.lovely, Brainstorm.LOGGER.nativefs
+		local found
+		for _, name in ipairs(nativefs.getDirectoryItems(lovely.mod_dir)) do
+			local dir = lovely.mod_dir .. "/" .. name
+			if nativefs.getInfo(dir .. "/Brainstorm_main.lua") then
+				-- Prefer this fork over the original Brainstorm, should both be installed
+				if (nativefs.read(dir .. "/manifest.json") or ""):find("Brainstorm-Enhanced", 1, true) then
+					found = dir
+					break
+				end
+				found = found or dir
+			end
+		end
+		Brainstorm.MOD_DIR = found
+	end
+	return Brainstorm.MOD_DIR
+end
+
+-- Absolute path of a file inside this mod's folder
+function Brainstorm.file_path(name)
+	return Brainstorm.get_mod_dir() .. "/" .. name
+end
+
+function Brainstorm.get_debug_log_path()
+	if not Brainstorm.get_mod_dir() then
+		return nil
+	end
+	return Brainstorm.file_path("brainstorm_debug.log")
 end
 
 function Brainstorm.log_debug(message, always_print)
@@ -168,20 +199,25 @@ function initBrainstorm()
 	Brainstorm.LOGGER.nativefs = nativefs
 	Brainstorm.LOGGER.lovely = lovely
 
+	local mod_dir = Brainstorm.get_mod_dir()
+	if not mod_dir then
+		error("Could not find the Brainstorm-Enhanced folder inside " .. tostring(lovely.mod_dir))
+	end
+
 	local ok, err = Brainstorm.safe_call_result("initBrainstorm", function()
-		load_brainstorm_file(nativefs, lovely.mod_dir .. "/Brainstorm/Brainstorm_main.lua")
-		load_brainstorm_file(nativefs, lovely.mod_dir .. "/Brainstorm/Brainstorm_UI.lua")
-		load_brainstorm_file(nativefs, lovely.mod_dir .. "/Brainstorm/Brainstorm_keyhandler.lua")
-		load_brainstorm_file(nativefs, lovely.mod_dir .. "/Brainstorm/Brainstorm_reroll.lua")
+		load_brainstorm_file(nativefs, mod_dir .. "/Brainstorm_main.lua")
+		load_brainstorm_file(nativefs, mod_dir .. "/Brainstorm_UI.lua")
+		load_brainstorm_file(nativefs, mod_dir .. "/Brainstorm_keyhandler.lua")
+		load_brainstorm_file(nativefs, mod_dir .. "/Brainstorm_reroll.lua")
 		Brainstorm.SETTINGS = deepcopy(DEFAULT_SETTINGS)
-		if nativefs.getInfo(lovely.mod_dir .. "/Brainstorm/settings.lua") then
-			local settings_file = STR_UNPACK(nativefs.read((lovely.mod_dir .. "/Brainstorm/settings.lua")))
+		if nativefs.getInfo(mod_dir .. "/settings.lua") then
+			local settings_file = STR_UNPACK(nativefs.read(mod_dir .. "/settings.lua"))
 			if settings_file ~= nil then
 				Brainstorm.SETTINGS = settings_file
 			end
 		end
 		merge_defaults(Brainstorm.SETTINGS, DEFAULT_SETTINGS)
-		nativefs.write(lovely.mod_dir .. "/Brainstorm/settings.lua", STR_PACK(Brainstorm.SETTINGS))
+		nativefs.write(mod_dir .. "/settings.lua", STR_PACK(Brainstorm.SETTINGS))
 		_RELEASE_MODE = not Brainstorm.SETTINGS.debug_mode
 		Brainstorm.log_debug("Initialized " .. tostring(Brainstorm.VER or "Brainstorm"), false)
 	end)

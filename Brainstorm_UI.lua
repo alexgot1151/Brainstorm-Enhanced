@@ -216,7 +216,7 @@ local function log_pack_pool_diagnostics(raw_entries, deduped_entries)
 			.. " | label=" .. tostring(entry.label)
 	end
 
-	local log_path = lovely.mod_dir .. "/Brainstorm/pack_pool_debug.log"
+	local log_path = Brainstorm.file_path("pack_pool_debug.log")
 	nativefs.write(log_path, table.concat(lines, "\n"))
 	print("[Brainstorm] Pack diagnostics saved: " .. log_path)
 end
