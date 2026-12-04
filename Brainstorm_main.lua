@@ -1,7 +1,7 @@
 local lovely = require("lovely")
 local nativefs = require("nativefs")
 Brainstorm.INITIALIZED = true
-Brainstorm.VER = "Brainstorm-Enhanced v1.0.0"
+Brainstorm.VER = "Brainstorm-Enhanced v1.1.0"
 
 local function update_impl(dt)
 	if Brainstorm.AUTOREROLL.autoRerollActive then
